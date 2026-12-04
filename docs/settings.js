@@ -1,0 +1,1 @@
+window.TOPER_SERVER = "";
