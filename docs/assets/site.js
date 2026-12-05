@@ -14,12 +14,13 @@ async function updateAvailability() {
   const label = document.getElementById('connection');
   let online = false;
   if (base) {
+    label.textContent = 'Подключаемся к TOPER ID HUB…';
     try {
       const url = new URL(base);
       if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' ||
           url.search || url.hash) throw new Error('Invalid origin');
       const response = await fetch(new URL('/api/health', url), {
-        cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(9000),
+        cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(70000),
       });
       online = response.ok && (await response.json()).status === 'ok';
       if (online) for (const link of links) link.href = new URL('/apps/' + link.dataset.service + '/', url);
@@ -30,6 +31,7 @@ async function updateAvailability() {
     status.textContent = online ? status.dataset.ready :
       status.dataset.status === 'wallet' ? 'По приглашению · сейчас недоступно' : 'Сейчас недоступно';
   }
+  label.textContent = 'TOPER ID HUB сейчас недоступен.';
   label.hidden = online;
 }
 
